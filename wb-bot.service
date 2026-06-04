@@ -1,0 +1,16 @@
+[Unit]
+Description=Wildberries Block Monitor Bot
+After=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/wb-block-bot
+ExecStart=/usr/bin/python3 /opt/wb-block-bot/bot.py
+Restart=always
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
